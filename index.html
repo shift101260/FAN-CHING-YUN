@@ -246,6 +246,122 @@
             padding: 20px 16px;
         }
 
+        /* 歷史沿革 魚骨圖樣式（可左右滑動瀏覽） */
+        .fishbone-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            padding: 12px 4px 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .fishbone-chart {
+            position: relative;
+            width: 820px;
+            height: 360px;
+            margin: 0 auto;
+        }
+
+        .fishbone-spine {
+            position: absolute;
+            left: 20px;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            background: #0f766e;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1;
+        }
+
+        .fishbone-tail {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d97706;
+            margin-left: -4px;
+        }
+
+        .fishbone-head {
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .fishbone-node {
+            position: absolute;
+            width: 185px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .top-node {
+            bottom: 50%;
+        }
+
+        .bottom-node {
+            top: 50%;
+        }
+
+        .node-2017 { left: 10px; }
+        .node-2019 { left: 150px; }
+        .node-2021 { left: 265px; }
+        .node-2022 { left: 405px; }
+        .node-2024 { left: 530px; }
+
+        .fishbone-rib-top,
+        .fishbone-rib-bottom {
+            width: 2px;
+            height: 24px;
+            background: #d97706;
+        }
+
+        .fishbone-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-top: 3px solid #d97706;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            text-align: left;
+            width: 100%;
+        }
+
+        .fishbone-year {
+            font-size: 11px;
+            font-weight: 800;
+            color: #d97706;
+            margin-bottom: 2px;
+        }
+
+        .fishbone-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f766e;
+            margin-bottom: 4px;
+        }
+
+        .fishbone-desc {
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.45;
+        }
+
+        .scroll-hint {
+            font-size: 11px;
+            color: #64748b;
+            text-align: center;
+            margin-top: 4px;
+        }
+
         .service-header {
             font-size: 14px;
             font-weight: 800;
@@ -517,8 +633,75 @@
 
     <!-- 連結項目清單 -->
     <div class="social-links">
+        <!-- 新增：歷史沿革 -->
         <div>
-            <div class="link-btn" onclick="toggleAccordion()">
+            <div class="link-btn" onclick="toggleSection('history-content', 'history-arrow')">
+                <div class="link-btn-left">
+                    <i class="fa-solid fa-building"></i>
+                    <span>歷史沿革</span>
+                </div>
+                <i class="fa-solid fa-chevron-down arrow-icon" id="history-arrow"></i>
+            </div>
+
+            <div class="accordion-content" id="history-content">
+                <div class="fishbone-wrapper">
+                    <div class="fishbone-chart">
+                        <div class="fishbone-node top-node node-2017">
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2017年</div>
+                                <div class="fishbone-title">地政士事務所</div>
+                                <div class="fishbone-desc">第八屆服務公關委員會委員、法院遺產管理人。</div>
+                            </div>
+                            <div class="fishbone-rib-top"></div>
+                        </div>
+
+                        <div class="fishbone-node bottom-node node-2019">
+                            <div class="fishbone-rib-bottom"></div>
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2019年</div>
+                                <div class="fishbone-title">特定工廠登記</div>
+                            </div>
+                        </div>
+
+                        <div class="fishbone-node top-node node-2021">
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2021年</div>
+                                <div class="fishbone-title">睿立資產管理</div>
+                                <div class="fishbone-desc">榮獲經發局全市前五名、經發局特登工廠明日之星獎、客戶榮獲經濟部優良工廠獎。</div>
+                            </div>
+                            <div class="fishbone-rib-top"></div>
+                        </div>
+
+                        <div class="fishbone-node bottom-node node-2022">
+                            <div class="fishbone-rib-bottom"></div>
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2022年</div>
+                                <div class="fishbone-title">元業綠能驗證</div>
+                                <div class="fishbone-desc">工業局16+4顧問、小人提、TTQS辦訓單位、中華軟協碳盤查顧問、中國生產力碳盤查顧問、工業局一日盤查講師、荒野保護協會講師。</div>
+                            </div>
+                        </div>
+
+                        <div class="fishbone-node top-node node-2024">
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2024年</div>
+                                <div class="fishbone-title">天梁不動產</div>
+                            </div>
+                            <div class="fishbone-rib-top"></div>
+                        </div>
+
+                        <div class="fishbone-spine">
+                            <div class="fishbone-tail"></div>
+                            <div class="fishbone-head">睿立集團</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> 左右滑動查看完整歷程</div>
+            </div>
+        </div>
+
+        <!-- 服務項目 -->
+        <div>
+            <div class="link-btn" onclick="toggleSection('accordion-content', 'accordion-arrow')">
                 <div class="link-btn-left">
                     <i class="fa-solid fa-briefcase"></i>
                     <span>服務項目</span>
@@ -639,9 +822,9 @@
 <div class="toast" id="toast">已複製到剪貼簿</div>
 
 <script>
-    function toggleAccordion() {
-        const content = document.getElementById('accordion-content');
-        const arrow = document.getElementById('accordion-arrow');
+    function toggleSection(contentId, arrowId) {
+        const content = document.getElementById(contentId);
+        const arrow = document.getElementById(arrowId);
         content.classList.toggle('open');
         
         if (content.classList.contains('open')) {
