@@ -266,21 +266,22 @@
             transition: all 0.2s ease;
         }
 
-        /* 底部疊加的「第二層卡片」視覺效果 */
-        .a4-section-title::after {
-            content: "";
-            position: absolute;
-            left: 6px;
-            right: 6px;
-            bottom: -6px;
-            height: 14px;
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-            border-top: none;
-            border-radius: 0 0 16px 16px;
-            z-index: -1;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
+        /* 底部疊加的「切齊邊緣厚紙卡」視覺效果（對應第二張圖） */
+.a4-section-title::after {
+    content: "";
+    position: absolute;
+    left: -1.5px;
+    right: -1.5px;
+    bottom: -7px;
+    height: 16px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+    z-index: -1;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
 
         .a4-section-title:hover {
             border-color: #cbd5e1;
