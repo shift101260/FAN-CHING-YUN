@@ -222,6 +222,16 @@
             background: #f8fafc;
         }
 
+        .link-btn-highlight {
+            background: #fffbe8;
+            border-color: #fde047;
+        }
+
+        .link-btn-highlight:hover {
+            background: #fef9c3;
+            border-color: #eab308;
+        }
+
         .link-btn-left {
             display: flex;
             align-items: center;
@@ -537,48 +547,6 @@
             border-radius: 10px;
             border-left: 3px solid #d97706;
             line-height: 1.55;
-        }
-
-        /* ====== 工具專區 ====== */
-        .tools-section {
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 18px;
-            padding: 14px;
-            margin-top: 2px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .section-mini-label {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: #64748b;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding-left: 4px;
-        }
-
-        .section-mini-label i {
-            color: #0f766e;
-        }
-
-        .tool-btn {
-            padding: 14px 18px;
-            border-radius: 14px;
-        }
-
-        .tool-btn-highlight {
-            background: #fffbe8;
-            border-color: #fde047;
-        }
-
-        .tool-btn-highlight:hover {
-            background: #fef9c3;
-            border-color: #eab308;
         }
 
         /* ====== 全台據點 4 格並排 + 高雄總公司來訪輔助 ====== */
@@ -986,7 +954,7 @@
             <span class="copy-badge"><i class="fa-regular fa-copy"></i> 複製/撥打</span>
         </a>
 
-        <a href="mailto:shift101260@gmail.com" class="action-card" onclick="copyText('ruili1101108@gmail.com', '信箱已複製')">
+        <a href="mailto:shift101260@gmail.com" class="action-card" onclick="copyText('shift101260@gmail.com', '信箱已複製')">
             <i class="fa-solid fa-envelope action-icon email"></i>
             <span class="action-label">電子郵件</span>
             <span class="action-val">shift10..</span>
@@ -1124,7 +1092,7 @@
             </div>
         </div>
 
-        <!-- 第三區：認證與官網 -->
+        <!-- 第三區：認證、官網與工具連結 -->
         <a href="https://www.yuanyeh.com.tw/aboutus/%E8%AD%89%E7%85%A7-%E8%AD%89%E6%9B%B8" target="_blank" class="link-btn">
             <div class="link-btn-left">
                 <i class="fa-solid fa-certificate"></i>
@@ -1141,29 +1109,21 @@
             <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
         </a>
 
-        <!-- 工具專區：工廠登記證查詢 + 免費線上工廠健檢 -->
-        <div class="tools-section">
-            <div class="section-mini-label">
-                <i class="fa-solid fa-toolbox"></i>
-                <span>實用工具專區</span>
+        <a href="https://serv.gcis.nat.gov.tw/Fidbweb/index.jsp" target="_blank" class="link-btn">
+            <div class="link-btn-left">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>工廠登記證查詢</span>
             </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+        </a>
 
-            <a href="https://serv.gcis.nat.gov.tw/Fidbweb/index.jsp" target="_blank" class="link-btn tool-btn">
-                <div class="link-btn-left">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <span>工廠登記證查詢</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
-            </a>
-
-            <a href="https://www.yuanyeh.com.tw/factory" target="_blank" class="link-btn tool-btn tool-btn-highlight">
-                <div class="link-btn-left">
-                    <i class="fa-solid fa-stethoscope" style="color: #d97706;"></i>
-                    <span style="color: #b45309; font-weight: 800;">免費線上工廠健檢</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square arrow-icon" style="color: #d97706;"></i>
-            </a>
-        </div>
+        <a href="https://www.yuanyeh.com.tw/factory" target="_blank" class="link-btn link-btn-highlight">
+            <div class="link-btn-left">
+                <i class="fa-solid fa-stethoscope" style="color: #d97706;"></i>
+                <span style="color: #b45309; font-weight: 800;">免費線上工廠健檢</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon" style="color: #d97706;"></i>
+        </a>
 
         <!-- 第四區：全台據點與交通導覽 -->
         <div class="locations-block">
