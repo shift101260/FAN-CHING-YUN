@@ -190,7 +190,7 @@
         .social-links { 
             display: flex; 
             flex-direction: column; 
-            gap: 12px; 
+            gap: 14px; 
             text-align: left;
         }
 
@@ -241,71 +241,84 @@
             transition: transform 0.3s ease;
         }
 
-        /* ====== 可展開／收合區塊（套用一對一系統樣式） ====== */
+        /* ====== 可展開／收合區塊（極簡疊加卡片感） ====== */
         .a4-section {
-            margin-bottom: 0;
+            position: relative;
+            margin-bottom: 4px;
         }
 
         .a4-section-title {
-            font-size: 15px;
+            position: relative;
+            z-index: 2;
+            font-size: 16px;
             font-weight: 800;
             color: #0f172a;
             background: #ffffff;
             border: 1.5px solid #e2e8f0;
             padding: 16px 20px;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border-radius: 18px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
             display: flex;
             align-items: center;
-            gap: 12px;
-            transition: all 0.2s ease;
-        }
-
-        .a4-section-title i {
-            font-size: 18px;
-            color: #0f766e;
-            width: 22px;
-            text-align: center;
-        }
-
-        .a4-collapsible-header {
             justify-content: space-between;
             cursor: pointer;
             user-select: none;
+            transition: all 0.2s ease;
         }
 
-        .a4-collapsible-header:hover {
-            border-color: #0f766e;
-            background: #f0fdfa;
-            transform: translateY(-2px);
+        /* 底部疊加的「第二層卡片」視覺效果 */
+        .a4-section-title::after {
+            content: "";
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            bottom: -6px;
+            height: 14px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-top: none;
+            border-radius: 0 0 16px 16px;
+            z-index: -1;
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        .a4-collapsible-header:active {
-            transform: scale(0.98);
+        .a4-section-title:hover {
+            border-color: #cbd5e1;
+            background: #fcfdfe;
+            transform: translateY(-1px);
+        }
+
+        .a4-section-title:active {
+            transform: scale(0.99);
+        }
+
+        /* 展開狀態：隱藏底部疊加層，讓下方內容框無縫接上 */
+        .a4-section-title.active {
+            border-radius: 18px 18px 0 0;
+            border-bottom-color: #f1f5f9;
+        }
+
+        .a4-section-title.active::after {
+            opacity: 0;
+            transform: translateY(-4px);
         }
 
         .a4-collapsible-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
-        .a4-collapsible-right {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            font-weight: 700;
+        .a4-collapsible-left i {
+            font-size: 20px;
             color: #0f766e;
-            background: #f8fafc;
-            padding: 4px 10px;
-            border-radius: 999px;
-            border: 1px solid #cbd5e1;
+            width: 24px;
+            text-align: center;
         }
 
-        .a4-collapsible-right i {
-            font-size: 11px;
-            width: auto;
+        .a4-chevron {
+            font-size: 15px;
+            color: #94a3b8;
             transition: transform 0.3s ease;
         }
 
@@ -313,11 +326,10 @@
             max-height: 0;
             overflow: hidden;
             opacity: 0;
-            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), opacity 0.25s ease, padding 0.3s ease, margin 0.3s ease;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), opacity 0.25s ease, padding 0.3s ease;
             background: #f8fafc;
-            border-radius: 0 0 16px 16px;
+            border-radius: 0 0 18px 18px;
             padding: 0 18px;
-            margin-top: -10px;
             border: 1.5px solid transparent;
             border-top: none;
         }
@@ -326,7 +338,7 @@
             max-height: 2400px;
             opacity: 1;
             transition: max-height 0.5s ease-in-out, opacity 0.35s ease, padding 0.3s ease;
-            padding: 24px 18px 18px;
+            padding: 20px 18px 18px;
             border-color: #e2e8f0;
         }
 
@@ -876,15 +888,12 @@
     <div class="social-links">
         <!-- 歷史沿革 -->
         <div class="a4-section">
-            <div class="a4-section-title a4-collapsible-header" onclick="toggleA4Section('history-body', 'history-arrow', 'history-toggle-text')">
+            <div class="a4-section-title" id="history-header" onclick="toggleA4Section('history-body', 'history-arrow', 'history-header')">
                 <div class="a4-collapsible-left">
                     <i class="fa-solid fa-building"></i>
                     <span>歷史沿革</span>
                 </div>
-                <div class="a4-collapsible-right">
-                    <span id="history-toggle-text">展開內容</span>
-                    <i class="fa-solid fa-chevron-down" id="history-arrow"></i>
-                </div>
+                <i class="fa-solid fa-chevron-down a4-chevron" id="history-arrow"></i>
             </div>
             <div class="a4-collapsible-body" id="history-body">
                 <div class="fishbone-wrapper">
@@ -943,15 +952,12 @@
 
         <!-- 服務項目 -->
         <div class="a4-section">
-            <div class="a4-section-title a4-collapsible-header" onclick="toggleA4Section('service-body', 'service-arrow', 'service-toggle-text')">
+            <div class="a4-section-title" id="service-header" onclick="toggleA4Section('service-body', 'service-arrow', 'service-header')">
                 <div class="a4-collapsible-left">
                     <i class="fa-solid fa-briefcase"></i>
                     <span>服務項目</span>
                 </div>
-                <div class="a4-collapsible-right">
-                    <span id="service-toggle-text">展開內容</span>
-                    <i class="fa-solid fa-chevron-down" id="service-arrow"></i>
-                </div>
+                <i class="fa-solid fa-chevron-down a4-chevron" id="service-arrow"></i>
             </div>
             
             <div class="a4-collapsible-body" id="service-body">
@@ -1067,18 +1073,18 @@
 <div class="toast" id="toast">已複製到剪貼簿</div>
 
 <script>
-    function toggleA4Section(bodyId, arrowId, textId) {
+    function toggleA4Section(bodyId, arrowId, headerId) {
         const body = document.getElementById(bodyId);
         const arrow = document.getElementById(arrowId);
-        const text = document.getElementById(textId);
+        const header = document.getElementById(headerId);
+        
         body.classList.toggle('open');
+        if (header) header.classList.toggle('active');
         
         if (body.classList.contains('open')) {
             arrow.style.transform = 'rotate(180deg)';
-            if (text) text.innerText = '收合內容';
         } else {
             arrow.style.transform = 'rotate(0deg)';
-            if (text) text.innerText = '展開內容';
         }
     }
 
